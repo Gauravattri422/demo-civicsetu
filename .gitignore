@@ -1,0 +1,105 @@
+# ---- Global Git Ignore for Monorepo (backend + frontend) ----
+# This root-level .gitignore complements per-package .gitignore files.
+# If a pattern here conflicts with a package-level need, override by whitelisting (!pattern) in that package's own .gitignore.
+
+############################
+# Logs & Diagnostics
+############################
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+lerna-debug.log*
+*.pid
+*.seed
+*.pid.lock
+
+############################
+# Node Dependencies
+############################
+node_modules/
+# (Keep lockfiles committed for reproducible builds; remove line below only if intentionally ignored)
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
+
+############################
+# Build Artifacts / Bundles
+############################
+dist/
+build/
+coverage/
+.out/
+.next/
+.tmp/
+.temp/
+.cache/
+parcel-cache/
+**/dist-ssr/
+
+############################
+# Environment & Secrets
+############################
+.env
+.env.*
+!.env.example
+!.env.template
+# If you want per-env specific allowlists, place them explicitly above this block.
+
+############################
+# Uploads & Generated Runtime Data
+############################
+uploads/
+/storage/
+**/uploads/
+
+############################
+# OS / Editor Junk
+############################
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+Icon?
+
+############################
+# IDE / Tooling
+############################
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*.swn
+*.orig
+
+############################
+# Testing & Coverage Temp
+############################
+.nyc_output/
+coverage-final.json
+junit.xml
+
+############################
+# Miscellaneous
+############################
+*.tgz
+*.zip
+*.bak
+*.tmp
+*.temp
+*.log.*
+*.trace
+
+############################
+# Frontend Specific (already ignored in frontend but duplicated here for safety)
+############################
+**/whatToMake.md
+
+############################
+# Lock / State (optional; uncomment if you want to ignore)
+############################
+# pnpm-workspace.yaml
+
+# End of root .gitignore

@@ -1,0 +1,42 @@
+// src/components/Footer.jsx
+import { motion } from "framer-motion";
+import { Shield } from "lucide-react";
+
+export default function Footer() {
+  return (
+    <motion.footer
+      initial={{ opacity: 0, y: 40 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6, ease: "easeOut" }}
+      className="bg-gray-100 border-t border-gray-200 pb-6"
+    >
+      {/* Footer */}
+      <div className=" border-t border-border bg-muted/30 pt-9 pb-6">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex flex-col md:flex-row justify-between items-center">
+            <div className="flex items-center space-x-2 mb-4 md:mb-0">
+              <Shield className="h-6 w-6 text-primary" />
+              <span className="text-lg font-semibold text-foreground">CivilReport</span>
+            </div>
+
+            <div className="flex items-center space-x-6 text-sm text-muted-foreground">
+              <a href="#" className="hover:text-foreground transition-colors">
+                Privacy Policy
+              </a>
+              <a href="#" className="hover:text-foreground transition-colors">
+                Terms of Service
+              </a>
+              <a href="#" className="hover:text-foreground transition-colors">
+                Support
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="max-w-7xl mx-auto px-4 flex justify-center items-center text-sm text-gray-600 flex-wrap-reverse md:flex-nowrap md:justify-between">
+        <p>&copy; {new Date().getFullYear()} CivilSetu. All rights reserved.</p>
+        <p className="italic mb-3 md:mb-0">Connecting citizens with action ✨</p>
+      </div>
+    </motion.footer>
+  );
+}
