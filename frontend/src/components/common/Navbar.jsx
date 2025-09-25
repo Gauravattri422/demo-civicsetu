@@ -10,14 +10,14 @@ export function Navbar() {
 
   const navItems = [
     { name: "Home", path: "/" },
-    { name: "Report Issue", path: "/citizen" },
+    { name: "Report Issue", path: "/report-issue" },
+    { name: "Dashboard", path: "/user-dashboard" },
     { name: "Admin Console", path: "/admin" },
-    { name: "Features", path: "/features" },
-    { name: "Map", path: "/map" },
     { name: "Explore", path: "/explore" },
     { name: "Civic Hero", path: "/civichero" },
+    // { name: "Features", path: "/features" }, // moved to footer
+    // { name: "Map", path: "/map" },
     { name: "About", path: "/about" },
-    { name: "Contact", path: "/contact" },
   ];
 
   return (
@@ -45,18 +45,19 @@ export function Navbar() {
               <Link
                 key={item.path}
                 to={item.path}
-                className={`relative px-2 py-1 rounded-md transition-all ${
-                  location.pathname === item.path
-                    ? "text-primary font-semibold shadow-sm bg-primary/10"
-                    : "text-muted-foreground hover:text-foreground hover:shadow-sm"
-                }`}
+                className={`relative px-2 py-1 rounded-md transition-all ${location.pathname === item.path
+                  ? "text-primary font-semibold shadow-sm bg-primary/10"
+                  : "text-muted-foreground hover:text-foreground hover:shadow-sm"
+                  }`}
               >
                 {item.name}
               </Link>
             ))}
-            <Button variant="outline" size="sm">
-              Sign In
-            </Button>
+            <div className="flex items-center">
+              <Link to="/signin">
+                <Button variant="outline" size="sm">Sign In</Button>
+              </Link>
+            </div>
           </div>
 
           {/* Mobile Nav */}
@@ -79,23 +80,17 @@ export function Navbar() {
                 key={item.path}
                 to={item.path}
                 onClick={() => setMenuOpen(false)}
-                className={`relative px-2 py-1 rounded-md transition-all ${
-                  location.pathname === item.path
-                    ? "text-primary font-semibold shadow-sm bg-primary/10"
-                    : "text-muted-foreground hover:text-foreground hover:shadow-sm"
-                }`}
+                className={`relative px-2 py-1 rounded-md transition-all ${location.pathname === item.path
+                  ? "text-primary font-semibold shadow-sm bg-primary/10"
+                  : "text-muted-foreground hover:text-foreground hover:shadow-sm"
+                  }`}
               >
                 {item.name}
               </Link>
             ))}
-            <Button
-              variant="outline"
-              size="sm"
-              className="w-full"
-              onClick={() => setMenuOpen(false)}
-            >
-              Sign In
-            </Button>
+            <Link to="/signin" onClick={() => setMenuOpen(false)} className="w-full">
+              <Button variant="outline" size="sm" className="w-full">Sign In</Button>
+            </Link>
           </div>
         )}
       </div>

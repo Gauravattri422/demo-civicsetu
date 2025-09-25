@@ -1,17 +1,16 @@
 # CivicSetu Backend API
 
-A comprehensive backend API for the CivicSetu civic issue reporting platform built with Node.js, Express, and MongoDB.
+A Node.js + Express backend API for the CivicSetu civic issue reporting platform.
 
 ## Features
 
-- **User Authentication & Authorization**: JWT-based auth with role-based access control
-- **Issue Management**: Create, read, update, delete civic issues with image uploads
-- **Geolocation Support**: Location-based issue reporting and nearby issue discovery
-- **Voting System**: Upvote/downvote issues to prioritize community concerns
-- **Comment System**: Community discussion on reported issues
-- **Admin Dashboard**: Comprehensive analytics and user management
-- **File Upload**: Image upload support for issue evidence
-- **Real-time Statistics**: Dashboard metrics and reporting
+- **User Management**: Registration, authentication, and profile management
+- **Admin Management**: Corporation/admin registration and management
+- **Issue Management**: Create, update, track civic issues with geospatial support
+- **Authentication**: JWT-based authentication for users and admins
+- **Geospatial Queries**: Location-based issue filtering and assignment
+- **Real-time Interactions**: Comments, upvotes, and status updates
+- **Role-based Access Control**: Separate permissions for users and admins
 
 ## Tech Stack
 
@@ -19,222 +18,188 @@ A comprehensive backend API for the CivicSetu civic issue reporting platform bui
 - **Framework**: Express.js
 - **Database**: MongoDB with Mongoose ODM
 - **Authentication**: JWT (JSON Web Tokens)
-- **File Upload**: Multer
-- **Security**: Helmet, CORS, Rate Limiting
-- **Password Hashing**: bcryptjs
+- **Validation**: express-validator
+- **Security**: helmet, cors, bcryptjs
+- **Other**: compression, morgan, rate limiting
 
-## Project Structure
+## API Endpoints
 
-```
-backend/
-├── admin/                 # Admin-specific routes and controllers
-│   ├── admin.controller.js
-│   └── admin.routes.js
-├── auth/                  # Authentication related files
-│   ├── auth.controller.js
-│   ├── auth.middleware.js
-│   └── auth.routes.js
-├── config/                # Configuration files
-│   └── database.js
-├── issues/                # Issue management feature
-│   ├── issue.controller.js
-│   ├── issue.model.js
-│   └── issue.routes.js
-├── user/                  # User management feature
-│   ├── user.controller.js
-│   ├── user.model.js
-│   └── user.routes.js
-├── utils/                 # Utility functions
-│   ├── errorHandler.js
-│   ├── fileUpload.js
-│   └── validation.js
-├── uploads/               # Uploaded files directory
-├── .env                   # Environment variables
-├── package.json
-├── seed.js               # Database seeding script
-└── server.js             # Main server file
-```
+### Authentication (`/api/auth`)
+- `POST /register` - User registration
+- `POST /register-admin` - Admin registration  
+- `POST /login` - User/Admin login
+- `POST /send-otp` - Send OTP for phone verification
+- `POST /verify-otp` - Verify OTP
 
-## Installation
+### Users (`/api/users`)
+- `GET /profile` - Get user profile
+- `PUT /profile` - Update user profile
+- `GET /issues` - Get user's reported issues
+- `GET /stats` - Get user dashboard statistics
 
-1. **Clone the repository and navigate to backend directory**:
+### Admin (`/api/admin`)
+- `GET /stats` - Get admin dashboard statistics
+- `GET /issues` - Get issues assigned to admin
+- `PUT /issues/:id/status` - Update issue status
+- `PUT /issues/:id/assign` - Assign issue to admin
+- `POST /issues/:id/comments` - Add admin comment
+- `GET /corporations` - Get all corporations
+- `PUT /profile` - Update admin profile
+
+### Issues (`/api/issues`)
+- `POST /` - Create new issue (Users only)
+- `GET /` - Get all issues (with filtering)
+- `GET /:id` - Get single issue
+- `PUT /:id/upvote` - Upvote/downvote issue (Users only)
+- `POST /:id/comments` - Add comment to issue
+- `GET /stats/overview` - Get platform statistics
+- `GET /trending` - Get trending issues
+
+## Installation & Setup
+
+1. **Install dependencies**:
    ```bash
    cd backend
-   ```
-
-2. **Install dependencies**:
-   ```bash
    npm install
    ```
 
-3. **Set up environment variables**:
-   Update the `.env` file with your configuration:
-   ```env
+2. **Environment Configuration**:
+   The `.env` file is already configured with:
+   ```
    PORT=3000
    MONGO_URI=mongodb://127.0.0.1:27017/CivicSetu
-   JWT_SECRET=your-super-secret-jwt-key
    FRONTEND_URL=http://localhost:5173
+   JWT_SECRET=your-super-secret-jwt-key-here
+   JWT_EXPIRE=30d
+   NODE_ENV=development
    ```
 
-4. **Start MongoDB**:
-   Make sure MongoDB is running on your system.
+3. **Start MongoDB**:
+   Make sure MongoDB is running on your system (default: mongodb://127.0.0.1:27017)
 
-5. **Seed the database** (optional):
+4. **Seed the database** (optional):
    ```bash
    npm run seed
    ```
+   This creates sample users, admins, and issues for testing.
 
-6. **Start the server**:
+5. **Start the server**:
    ```bash
-   # Development mode with auto-restart
+   # Development mode (with nodemon)
    npm run dev
    
    # Production mode
    npm start
    ```
 
-## API Endpoints
+6. **Server will start on**: `http://localhost:3000`
 
-### Authentication (`/api/auth`)
-- `POST /register` - User registration
-- `POST /login` - User login
-- `GET /profile` - Get current user profile
-- `PUT /change-password` - Change password
-- `POST /logout` - Logout user
+## Sample Login Credentials (after seeding)
 
-### Users (`/api/users`)
-- `GET /profile` - Get user profile
-- `PUT /profile` - Update user profile
-- `POST /profile/picture` - Upload profile picture
-- `GET /` - Get all users (admin only)
-- `GET /:id` - Get user by ID (admin only)
-- `PUT /:id/status` - Update user status (admin only)
+### Users:
+- **Email**: john@user.local, **Password**: 123456
+- **Email**: jane@user.local, **Password**: 123456
+- **Email**: rahul@user.local, **Password**: 123456
 
-### Issues (`/api/issues`)
-- `GET /` - Get all issues (with filtering and pagination)
-- `POST /` - Create new issue (with image upload)
-- `GET /:id` - Get issue by ID
-- `PUT /:id` - Update issue
-- `DELETE /:id` - Delete issue
-- `POST /:id/vote` - Vote on issue
-- `POST /:id/comments` - Add comment to issue
-- `GET /user/my-issues` - Get current user's issues
-- `PUT /:id/assign` - Assign issue (admin only)
+### Admins:
+- **Email**: mumbai@admin.local, **Password**: 123456
+- **Email**: delhi@admin.local, **Password**: 123456
+- **Email**: bangalore@admin.local, **Password**: 123456
 
-### Admin (`/api/admin`)
-- `GET /stats` - Get admin dashboard statistics
-- `GET /analytics` - Get detailed analytics
-- `GET /metrics` - Get system performance metrics
-- `GET /export` - Export data for reports
-- `POST /alerts` - Send system alerts
+## API Usage Examples
 
-## Default Admin Account
-
-After running the seed script, you can login with:
-- **Email**: admin@civicsetu.com
-- **Password**: admin123
-
-## Sample User Account
-
-- **Email**: rajesh.kumar@example.com
-- **Password**: password123
-
-## Features in Detail
-
-### Issue Management
-- **Categories**: Cleaning, Infrastructure, Repairs, Safety, Utilities, Transportation, Other
-- **Priorities**: Low, Normal, Medium, High, Critical
-- **Statuses**: Pending, In Progress, Resolved, Closed, Rejected
-- **Geolocation**: Automatic location detection and nearby issue discovery
-- **File Upload**: Support for multiple image uploads per issue
-
-### User Roles
-- **Citizen**: Can report issues, vote, and comment
-- **Admin**: Full access to all features including user management
-- **Moderator**: Can manage issues and moderate content
-
-### Security Features
-- JWT-based authentication
-- Password hashing with bcrypt
-- Rate limiting
-- CORS protection
-- Input validation and sanitization
-- File upload restrictions
-
-### Analytics & Reporting
-- Issue statistics by category, priority, and status
-- User engagement metrics
-- Geographic distribution of issues
-- Resolution time analytics
-- System performance metrics
-
-## API Response Format
-
-All API responses follow a consistent format:
-
-```json
-{
-  "success": true,
-  "message": "Operation completed successfully",
-  "data": {
-    // Response data here
-  }
-}
+### User Registration
+```bash
+curl -X POST http://localhost:3000/api/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "John Doe",
+    "username": "johndoe",
+    "email": "john@example.com",
+    "password": "123456",
+    "phone": "+919876543210",
+    "age": 30,
+    "gender": "male"
+  }'
 ```
 
-Error responses:
-```json
-{
-  "success": false,
-  "message": "Error message here"
-}
+### Login
+```bash
+curl -X POST http://localhost:3000/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "john@example.com",
+    "password": "123456"
+  }'
 ```
 
-## Environment Variables
+### Create Issue (requires authentication)
+```bash
+curl -X POST http://localhost:3000/api/issues \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN" \
+  -d '{
+    "title": "Broken Street Light",
+    "description": "Street light not working since last week",
+    "category": "Electricity",
+    "priority": "Medium",
+    "address": "Main Street, Mumbai",
+    "coordinates": [72.8777, 19.0760]
+  }'
+```
 
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `PORT` | Server port | 3000 |
-| `MONGO_URI` | MongoDB connection string | mongodb://127.0.0.1:27017/CivicSetu |
-| `JWT_SECRET` | JWT signing secret | Required |
-| `JWT_EXPIRES_IN` | JWT expiration time | 7d |
-| `FRONTEND_URL` | Frontend URL for CORS | http://localhost:5173 |
-| `NODE_ENV` | Environment mode | development |
+### Get Issues with Filters
+```bash
+curl "http://localhost:3000/api/issues?category=Infrastructure&status=Pending&page=1&limit=10"
+```
+
+## Data Models
+
+### User
+- Basic info (name, username, email, phone)
+- Address with coordinates
+- Issues reported
+- Reputation score
+
+### Admin
+- Corporation details
+- Worker counts by department
+- Coverage area (GeoJSON Polygon)
+- Issues managed
+
+### Issue
+- Title, description, category, priority
+- Location (GeoJSON Point)
+- Status, assignment, updates
+- Upvotes, comments, views
+- Urgency score calculation
+
+## Security Features
+
+- **Password Hashing**: bcryptjs for secure password storage
+- **JWT Authentication**: Secure token-based auth
+- **Rate Limiting**: Prevents abuse
+- **CORS Configuration**: Properly configured for frontend
+- **Input Validation**: express-validator for request validation
+- **Security Headers**: helmet.js for security headers
+
+## Geospatial Features
+
+- **Location-based Queries**: Find issues near specific coordinates
+- **Coverage Areas**: Admin coverage areas using GeoJSON Polygons
+- **Distance Calculations**: Built-in MongoDB geospatial operators
 
 ## Development
 
-1. **Install nodemon** for development:
-   ```bash
-   npm install -g nodemon
-   ```
+- **Logging**: Morgan for HTTP request logging
+- **Auto-restart**: Nodemon for development
+- **Error Handling**: Centralized error handling middleware
+- **Validation**: Comprehensive request validation
 
-2. **Run in development mode**:
-   ```bash
-   npm run dev
-   ```
+## Health Check
 
-3. **Database seeding**:
-   ```bash
-   npm run seed
-   ```
+Visit `http://localhost:3000/api/health` to check if the server is running.
 
-## Deployment
+## Frontend Integration
 
-1. Update environment variables for production
-2. Set `NODE_ENV=production`
-3. Use a production MongoDB instance
-4. Configure proper CORS settings
-5. Set up reverse proxy (nginx) if needed
-6. Use PM2 or similar for process management
-
-## Contributing
-
-1. Follow the existing code structure
-2. Use feature-based folder organization
-3. Add proper error handling
-4. Include input validation
-5. Write meaningful commit messages
-
-## License
-
-This project is licensed under the ISC License.
+The API is configured to work with the React frontend running on `http://localhost:5173`. Update the `FRONTEND_URL` in `.env` if your frontend runs on a different port.
