@@ -41,8 +41,23 @@ router.post('/register-admin', [
 // @route   POST /api/auth/login
 // @access  Public
 router.post('/login', [
-  body('email').isEmail().withMessage('Please include a valid email'),
-  body('password').exists().withMessage('Password is required')
+  body('password').exists().withMessage('Password is required'),
+  // Allow login with email, phone, or username (at least one required)
+  body().custom((value, { req }) => {
+    const { email, phone, username } = req.body;
+    if (!email && !phone && !username) {
+      throw new Error('Please provide email, phone, or username');
+    }
+    // If email is provided, validate it
+    if (email && !/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,})+$/.test(email)) {
+      throw new Error('Please include a valid email');
+    }
+    // If phone is provided, validate it
+    if (phone && !/^\+91[0-9]{10}$/.test(phone)) {
+      throw new Error('Please add a valid Indian phone number');
+    }
+    return true;
+  })
 ], login);
 
 // @desc    Logout user

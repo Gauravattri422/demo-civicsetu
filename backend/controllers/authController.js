@@ -173,14 +173,23 @@ export const login = async (req, res) => {
       return res.status(400).json({ error: errors.array()[0].msg });
     }
 
-    const { email, password } = req.body;
+    const { email, phone, username, password } = req.body;
 
-    // Check for user first
-    let user = await User.findOne({ email }).select('+password');
+    // Check for user first - support email, phone, or username login
+    let user = null;
     let isAdmin = false;
 
-    // If not found in users, check admins
-    if (!user) {
+    // Try to find user by email, phone, or username
+    if (email) {
+      user = await User.findOne({ email }).select('+password');
+    } else if (phone) {
+      user = await User.findOne({ phone }).select('+password');
+    } else if (username) {
+      user = await User.findOne({ username }).select('+password');
+    }
+
+    // If not found in users, check admins (admins use email)
+    if (!user && email) {
       user = await Admin.findOne({ email }).select('+password');
       isAdmin = true;
     }

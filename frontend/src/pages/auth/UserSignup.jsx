@@ -8,28 +8,6 @@ import { Input } from '../../components/common/ui/input';
 import { Button } from '../../components/common/ui/button';
 import { userSignup, storeAuth } from '../../api/auth';
 
-// Minimal helper calls for OTP
-async function sendOTP(phone) {
-  const res = await fetch((import.meta.env.VITE_API_URL || 'http://localhost:3000') + '/api/auth/send-otp', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ phone })
-  });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data?.error || 'Failed to send OTP');
-  return data;
-}
-async function verifyOTP(phone, code) {
-  const res = await fetch((import.meta.env.VITE_API_URL || 'http://localhost:3000') + '/api/auth/verify-otp', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ phone, code })
-  });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data?.error || 'Failed to verify OTP');
-  return data;
-}
-
 export default function UserSignup() {
   const [form, setForm] = useState({
     name: '',
@@ -45,9 +23,6 @@ export default function UserSignup() {
     lat: null,
     lng: null
   });
-  // OTP system temporarily disabled (placeholder mode)
-  const [otpSent, setOtpSent] = useState(false);
-  const [otpVerified, setOtpVerified] = useState(false); // We'll mark true after button click so form can submit
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState('');
   const [showMap, setShowMap] = useState(false);
@@ -119,42 +94,14 @@ export default function UserSignup() {
     }
   }, [form.lat, form.lng]);
 
-  const requestOTP = () => {
-    // Placeholder: we don't call backend; just set flags
-    if (!form.phone || form.phone === '+91') {
-      setMessage('Enter phone first');
-      return;
-    }
-    setOtpSent(true);
-    setOtpVerified(true); // allow submission
-  };
-
-  const confirmOTP = async () => {
-    try {
-      setMessage('');
-      if (!otp) return setMessage('Enter OTP');
-      await verifyOTP(form.phone, otp);
-      setOtpVerified(true);
-      setMessage('Phone verified');
-    } catch (e) {
-      setMessage(e.message);
-    }
-  };
-
   const submit = async (e) => {
     e.preventDefault();
     setMessage('');
-    if (!otpVerified) {
-      setMessage('Please verify phone first');
-      return;
-    }
     setLoading(true);
     try {
       const payload = {
         name: form.name,
         username: form.username,
-        // Email omitted in UI; backend requires one, so generate a placeholder based on phone.
-        email: `${(form.phone.replace(/[^0-9]/g, '').slice(-10)) || 'user'}@user.local`,
         password: form.password,
         age: form.age ? Number(form.age) : undefined,
         gender: form.gender,
@@ -185,15 +132,7 @@ export default function UserSignup() {
         <form onSubmit={submit} className="flex flex-col gap-3 md:gap-4">
           <Input name="name" placeholder="Full Name" value={form.name} onChange={handleChange} required className="text-sm md:text-base" />
           <Input name="username" placeholder="Username" value={form.username} onChange={handleChange} required className="text-sm md:text-base" />
-          <div className="flex gap-2 w-full items-center flex-nowrap">
-            <Input name="phone" placeholder="Phone" value={form.phone} onChange={handleChange} required className="flex-1" disabled={otpSent} />
-            {!otpSent && (
-              <Button type="button" onClick={requestOTP} variant="outline" className="shrink-0">Get OTP</Button>
-            )}
-          </div>
-          {otpSent && (
-            <p className="text-xs md:text-sm text-blue-600">Prototype mode: phone verification skipped.</p>
-          )}
+          <Input name="phone" placeholder="Phone" value={form.phone} onChange={handleChange} required className="text-sm md:text-base" />
           <Input name="password" type="password" placeholder="Password" value={form.password} onChange={handleChange} required className="text-sm md:text-base" />
           <div className="grid grid-cols-2 md:flex md:gap-2 w-full">
             <Input name="age" type="number" placeholder="Age" value={form.age} onChange={handleChange} className="col-span-2 md:col-span-1 md:w-1/3 text-sm md:text-base" />
@@ -232,7 +171,7 @@ export default function UserSignup() {
             <Input name="zip" placeholder="Zip / Postal" value={form.zip} onChange={handleChange} className="col-span-2 md:flex-1 min-w-[110px] text-sm md:text-base" />
           </div>
           {message && <p className={`text-sm ${message.toLowerCase().includes('success') || message.toLowerCase().includes('verified') ? 'text-green-600' : 'text-red-600'}`}>{message}</p>}
-          <Button type="submit" className="w-full text-sm md:text-base" disabled={loading || !otpVerified}>{loading ? 'Creating...' : 'Create Account'}</Button>
+          <Button type="submit" className="w-full text-sm md:text-base" disabled={loading}>{loading ? 'Creating...' : 'Create Account'}</Button>
         </form>
       </Card>
       {showMap && (

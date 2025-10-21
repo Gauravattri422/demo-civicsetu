@@ -36,7 +36,6 @@ export default function AdminSignup() {
     }
     setLoading(true);
     try {
-      // For prototype we flatten corporation fields into name + meta in headName
       const payload = {
         name: form.corporationName,
         email: form.email,
@@ -64,7 +63,6 @@ export default function AdminSignup() {
       <div className="w-full max-w-2xl bg-white rounded-xl shadow-sm p-6 space-y-6">
         <div>
           <h1 className="text-xl md:text-2xl font-semibold tracking-tight">Create Admin (Only Existing Admin Can create an Admin)</h1>
-          <p className="text-xs md:text-sm text-gray-500 mt-1">Prototype: extra corporation fields are not yet stored in backend.</p>
         </div>
         <form onSubmit={submit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="md:col-span-2">

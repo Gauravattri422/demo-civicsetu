@@ -31,7 +31,7 @@ export default function UserSignin() {
     try {
       const data = await userSignin({ phone, password });
       storeAuth(data);
-      navigate('/citizen');
+      navigate('/');
     } catch (e) {
       setMessage(e.message);
     } finally {
@@ -50,7 +50,6 @@ export default function UserSignin() {
       <div className="w-full max-w-md bg-white rounded-xl shadow-sm p-6 space-y-6">
         <div>
           <h1 className="text-xl md:text-2xl font-semibold tracking-tight">Sign In</h1>
-          <p className="text-xs md:text-sm text-gray-500 mt-1">Prototype: phone based login maps to a generated email internally.</p>
         </div>
         <form onSubmit={submit} className="space-y-4">
           <div>

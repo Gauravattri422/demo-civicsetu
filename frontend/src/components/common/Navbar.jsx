@@ -14,7 +14,7 @@ export function Navbar() {
     { name: "Dashboard", path: "/user-dashboard" },
     { name: "Admin Console", path: "/admin" },
     { name: "Explore", path: "/explore" },
-    { name: "Civic Hero", path: "/civichero" },
+    { name: "Civic Community", path: "/civic-community" },
     // { name: "Features", path: "/features" }, // moved to footer
     // { name: "Map", path: "/map" },
     { name: "About", path: "/about" },

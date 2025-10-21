@@ -16,8 +16,9 @@ const userSchema = new mongoose.Schema({
   },
   email: {
     type: String,
-    required: [true, 'Please add an email'],
+    required: false, // Email is optional since frontend doesn't collect it
     unique: true,
+    sparse: true, // Allow multiple null values for unique constraint
     match: [
       /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,})+$/,
       'Please add a valid email'

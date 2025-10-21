@@ -25,13 +25,19 @@ export async function userSignup(payload) {
   return data; // { user, token }
 }
 
-export async function userSignin({ email, phone, password }) {
-  // Backend currently expects email. For prototype phone login, we forward a synthetic email if phone provided.
-  if (!email && phone) {
-    const digits = String(phone).replace(/[^0-9]/g, '').slice(-10);
-    email = `${digits || 'user'}@user.local`;
+export async function userSignin({ email, phone, username, password }) {
+  // Support multiple login methods: email, phone, or username
+  const loginData = { password };
+
+  if (email) {
+    loginData.email = email;
+  } else if (phone) {
+    loginData.phone = phone;
+  } else if (username) {
+    loginData.username = username;
   }
-  return request('/login', { method: 'POST', body: { email, password } });
+
+  return request('/login', { method: 'POST', body: loginData });
 }
 
 export async function adminSignin({ email, password }) {
